@@ -1,0 +1,50 @@
+seed: 7
+
+data:
+  prepared_root: /tmp/xbd_smoke/prepared
+  image_manifest: /tmp/xbd_smoke/prepared/image_manifest.csv
+  patch_manifest: /tmp/xbd_smoke/prepared/patch_manifest.csv
+  stats_path: /tmp/xbd_smoke/prepared/stats.json
+  num_classes: 5
+  patch_size: 64
+  stride: 64
+  background_keep_probability: 1.0
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+model:
+  encoder_pretrained: false
+  segformer_decoder_dim: 128
+  segformer_dropout: 0.1
+
+training:
+  run_root: /tmp/xbd_smoke/runs
+  run_name: null
+  batch_size: 2
+  num_workers: 0
+  max_epochs: 1
+  early_stopping_patience: 1
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  sampler: uniform
+  amp: false
+  overfit_subset: 0
+  log_every: 1
+
+augmentation:
+  hflip_prob: 0.0
+  vflip_prob: 0.0
+  rotate90_prob: 0.0
+  brightness_limit: 0.0
+  contrast_limit: 0.0
+  photometric_prob: 0.0
+
+evaluation:
+  tile_size: 64
+  tile_stride: 64
+  save_predictions: true
+  save_confusion_figures: false
+
+figures:
+  limit: 2
+  output_dir: /tmp/xbd_smoke/figures

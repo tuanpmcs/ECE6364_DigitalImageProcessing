@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+
+from xbd_project.config import load_config
+from xbd_project.engine import evaluate_checkpoint
+
+
+def build_argparser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Evaluate a saved xBD segmentation checkpoint.")
+    parser.add_argument("--config", required=True, help="Base YAML config. Checkpoint config takes precedence if saved.")
+    parser.add_argument("--checkpoint", required=True, help="Path to checkpoint file.")
+    parser.add_argument("--split", required=True, choices=["val", "test"], help="Evaluation split.")
+    parser.add_argument("--model", choices=["unet", "segformer"], default=None, help="Optional model override.")
+    return parser
+
+
+def main() -> None:
+    args = build_argparser().parse_args()
+    config = load_config(args.config)
+    run_dir, summary = evaluate_checkpoint(
+        config=config,
+        checkpoint_path=args.checkpoint,
+        split=args.split,
+        model_name_override=args.model,
+    )
+    print(f"Evaluation complete for {args.split}.")
+    print(f"Run directory: {run_dir}")
+    print(f"Pixel mIoU: {summary['pixel']['miou']:.4f}")
+    print(f"Pixel macro F1: {summary['pixel']['macro_f1']:.4f}")
+    print(f"Building macro F1: {summary['building']['macro_f1']:.4f}")
+
+
+if __name__ == "__main__":
+    main()

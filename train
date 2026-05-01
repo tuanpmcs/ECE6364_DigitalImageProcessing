@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+
+from xbd_project.config import load_config
+from xbd_project.engine import train_model
+
+
+def build_argparser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Train an xBD damage segmentation model.")
+    parser.add_argument("--config", required=True, help="Path to YAML config.")
+    parser.add_argument("--model", required=True, choices=["unet", "segformer"], help="Model family to train.")
+    parser.add_argument(
+        "--sampler",
+        choices=["uniform", "event_balanced"],
+        default=None,
+        help="Optional sampler override for extension experiments.",
+    )
+    parser.add_argument("--run-name", default=None, help="Optional run name override.")
+    return parser
+
+
+def main() -> None:
+    args = build_argparser().parse_args()
+    config = load_config(args.config)
+    if args.sampler is not None:
+        config["training"]["sampler"] = args.sampler
+    if args.run_name is not None:
+        config["training"]["run_name"] = args.run_name
+    run_dir = train_model(config, model_name=args.model)
+    print(f"Training artifacts saved to {run_dir}")
+
+
+if __name__ == "__main__":
+    main()

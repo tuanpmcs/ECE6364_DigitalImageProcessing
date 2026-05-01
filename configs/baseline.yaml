@@ -1,0 +1,50 @@
+seed: 42
+
+data:
+  prepared_root: data/prepared
+  image_manifest: data/prepared/image_manifest.csv
+  patch_manifest: data/prepared/patch_manifest.csv
+  stats_path: data/prepared/stats.json
+  num_classes: 5
+  patch_size: 256
+  stride: 256
+  background_keep_probability: 0.2
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+model:
+  encoder_pretrained: false
+  segformer_decoder_dim: 256
+  segformer_dropout: 0.1
+
+training:
+  run_root: runs
+  run_name: null
+  batch_size: 8
+  num_workers: 0
+  max_epochs: 20
+  early_stopping_patience: 4
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  sampler: uniform
+  amp: false
+  overfit_subset: 0
+  log_every: 20
+
+augmentation:
+  hflip_prob: 0.5
+  vflip_prob: 0.5
+  rotate90_prob: 1.0
+  brightness_limit: 0.2
+  contrast_limit: 0.2
+  photometric_prob: 0.5
+
+evaluation:
+  tile_size: 256
+  tile_stride: 256
+  save_predictions: true
+  save_confusion_figures: true
+
+figures:
+  limit: 6
+  output_dir: figures
